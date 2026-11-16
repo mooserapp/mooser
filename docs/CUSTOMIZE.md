@@ -177,5 +177,5 @@ what was asked, and say so when a plugin runs programs or reaches the network.
 
 What files can't do (a new built-in panel, a change to how terminals or agents work) is a change to
 Mooser's source, an Electron app: `src/main` (window, terminals with node-pty, files, SSH, Claude
-Code kit) and `src/renderer` (the page, plain JavaScript modules and CSS). Its repository has its
-own `AGENTS.md`. Run it with `npm run dev`: saving a file under `src/renderer` reloads the window.
+Code kit) and `src/renderer` (the page, plain JavaScript modules and CSS). Its repository is
+https://github.com/mooserapp/mooser. Run it with `npm run dev`: saving a file under `src/renderer` reloads the window.

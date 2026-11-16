@@ -196,7 +196,17 @@ npm run dist:win                                     # Windows → dist/Mooser-S
 CSC_IDENTITY_AUTO_DISCOVERY=false npm run dist:mac   # macOS   → dist/Mooser-x.y.z-mac-*.dmg
 ```
 
-O sube la versión en `package.json` y publica un tag (`git tag v0.2.0 && git push --tags`): GitHub construye los dos y los adjunta a un borrador de Release. La estructura del código y las reglas para cambiarlo están en [AGENTS.md](AGENTS.md).
+O sube la versión en `package.json` y publica un tag (`git tag v0.2.0 && git push --tags`): GitHub construye los dos y los adjunta a un borrador de Release.
+
+| Parte | Dónde |
+|---|---|
+| Ventana y acceso al sistema (IPC) | `src/main/main.js`, `src/main/preload.js` |
+| Terminales y detección de agentes | `src/main/terminals.js` |
+| Configuración del usuario (`~/.mooser`) | `src/main/config.js` |
+| Kit de IA, archivos, SSH, uso de Claude | `src/main/kit.js`, `files.js`, `ssh.js`, `usage.js` |
+| Interfaz | `src/renderer/` (JavaScript y CSS sin framework, [xterm.js](https://xtermjs.org)) |
+| Idiomas | `src/renderer/js/i18n.js` |
+| Web | `site/` |
 
 ## Preguntas frecuentes
 
