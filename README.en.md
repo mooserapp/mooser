@@ -17,7 +17,7 @@
 <p align="center"><a href="https://mooserapp.github.io/mooser/"><b>mooserapp.github.io/mooser</b></a> · <a href="README.md">Leer en español</a></p>
 
 <p align="center">
-  <img src="docs/images/windows/workspace-en.png" alt="Mooser with two terminals, a working agent and Claude usage" width="900">
+  <img src="docs/images/macos/workspace-en.png" alt="Mooser with a terminal and Claude Code working, the agents in the sidebar and the AI kit" width="900">
 </p>
 
 ---
@@ -51,29 +51,6 @@ Mooser is a desktop app for working with several coding agents at once (Claude C
 - English and Spanish.
 
 ## Screenshots
-
-### Windows
-
-<table>
-  <tr>
-    <td><img src="docs/images/windows/workspace-en.png" alt="Spaces, split panes and working agents"></td>
-    <td><img src="docs/images/windows/usage.png" alt="AI usage with the session countdown"></td>
-  </tr>
-  <tr>
-    <td align="center">Spaces, panes and agents with their status</td>
-    <td align="center">Your Claude plan usage</td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/windows/explorer.png" alt="The Explorer"></td>
-    <td><img src="docs/images/windows/settings.png" alt="The Settings window"></td>
-  </tr>
-  <tr>
-    <td align="center">Explorer</td>
-    <td align="center">Settings: themes, terminal, alerts</td>
-  </tr>
-</table>
-
-### macOS
 
 <table>
   <tr>
@@ -161,7 +138,14 @@ npm install
 npm run dev     # with DevTools; saving a file in src/renderer reloads the window
 ```
 
-The code layout and the rules for changing it are in [AGENTS.md](AGENTS.md); building the Windows and macOS installers, in [docs/BUILD.md](docs/BUILD.md).
+To build the installers, each on its own system:
+
+```sh
+npm run dist:win                                     # Windows → dist/Mooser-Setup-x.y.z-x64.exe
+CSC_IDENTITY_AUTO_DISCOVERY=false npm run dist:mac   # macOS   → dist/Mooser-x.y.z-mac-*.dmg
+```
+
+Or bump the version in `package.json` and push a tag (`git tag v0.2.0 && git push --tags`): GitHub builds both and attaches them to a draft release. The code layout and the rules for changing it are in [AGENTS.md](AGENTS.md).
 
 ## License
 

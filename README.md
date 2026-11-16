@@ -17,7 +17,7 @@
 <p align="center"><a href="https://mooserapp.github.io/mooser/"><b>mooserapp.github.io/mooser</b></a> · <a href="README.en.md">Read in English</a></p>
 
 <p align="center">
-  <img src="docs/images/windows/workspace.png" alt="Mooser con dos terminales, un agente trabajando y el uso de Claude" width="900">
+  <img src="docs/images/macos/workspace.png" alt="Mooser con una terminal y Claude Code trabajando, los agentes en la barra lateral y el Kit de IA" width="900">
 </p>
 
 ---
@@ -66,29 +66,6 @@ Mooser es una app de escritorio para trabajar con varios agentes de código a la
 - Español e inglés.
 
 ## Capturas
-
-### Windows
-
-<table>
-  <tr>
-    <td><img src="docs/images/windows/workspace.png" alt="Espacios, paneles divididos y agentes trabajando"></td>
-    <td><img src="docs/images/windows/usage.png" alt="Uso de IA con la cuenta atrás de la sesión"></td>
-  </tr>
-  <tr>
-    <td align="center">Espacios, paneles y agentes con su estado</td>
-    <td align="center">Uso de tu plan de Claude</td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/windows/explorer.png" alt="El Explorador"></td>
-    <td><img src="docs/images/windows/settings.png" alt="La ventana de Configuración"></td>
-  </tr>
-  <tr>
-    <td align="center">Explorador</td>
-    <td align="center">Configuración: temas, terminal, avisos</td>
-  </tr>
-</table>
-
-### macOS
 
 <table>
   <tr>
@@ -212,7 +189,14 @@ npm install
 npm run dev     # con DevTools; al guardar algo en src/renderer la ventana se recarga
 ```
 
-La estructura del código y las reglas para cambiarlo están en [AGENTS.md](AGENTS.md); cómo crear los instaladores de Windows y macOS, en [docs/BUILD.md](docs/BUILD.md).
+Para crear los instaladores, cada uno en su sistema:
+
+```sh
+npm run dist:win                                     # Windows → dist/Mooser-Setup-x.y.z-x64.exe
+CSC_IDENTITY_AUTO_DISCOVERY=false npm run dist:mac   # macOS   → dist/Mooser-x.y.z-mac-*.dmg
+```
+
+O sube la versión en `package.json` y publica un tag (`git tag v0.2.0 && git push --tags`): GitHub construye los dos y los adjunta a un borrador de Release. La estructura del código y las reglas para cambiarlo están en [AGENTS.md](AGENTS.md).
 
 ## Preguntas frecuentes
 

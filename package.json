@@ -10,15 +10,11 @@
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
-    "icons": "electron scripts/icons.cjs",
     "dist": "electron-builder --publish never",
     "dist:win": "electron-builder --win --publish never",
     "dist:mac": "electron-builder --mac --publish never",
     "release": "electron-builder --publish always",
-    "postinstall": "node scripts/fix-pty.cjs",
-    "screenshots": "node scripts/screenshots.cjs",
-    "site": "python3 -m http.server 8080 --directory site",
-    "site:images": "node scripts/site-images.cjs"
+    "postinstall": "node build/pty.cjs"
   },
   "dependencies": {
     "@xterm/addon-fit": "^0.11.0",
@@ -115,7 +111,7 @@
       "provider": "github",
       "releaseType": "draft"
     },
-    "afterPack": "scripts/after-pack.cjs"
+    "afterPack": "build/pty.cjs"
   },
   "repository": {
     "type": "git",
